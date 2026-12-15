@@ -1,0 +1,23 @@
+# One YouTube handle per line, without the @. An optional label after a space
+# replaces the default "Videos · Shorts" shown under the channel's avatar.
+MrBeast
+MarkRober
+mkbhd
+DudePerfect
+LinusTechTips
+kurzgesagt Videos
+veritasium Videos
+airrack
+GoodMythicalMorning
+FirstWeFeast Videos
+Sidemen
+markiplier
+jacksepticeye
+JoshuaWeissman
+NickDiGiovanni
+Mrwhosetheboss
+ZachKing
+colinfurze
+YesTheory
+smosh
+LofiGirl Live stream

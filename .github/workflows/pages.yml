@@ -1,0 +1,49 @@
+name: Refresh channels and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10 # a normal run takes about 2 minutes
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test refresh script
+        run: python3 -m unittest discover -s scripts
+
+      - name: Refresh channels.json
+        if: github.event_name != 'push'
+        run: python3 scripts/refresh.py channels.json
+
+      - name: Commit refreshed channels
+        if: github.event_name != 'push'
+        run: |
+          git diff --quiet channels.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: weekly channel refresh" channels.json
+          git push
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v5

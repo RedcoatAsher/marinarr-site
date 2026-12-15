@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marinarr: Sonarr, but for YouTube</title>
+<meta name="description" content="Marinarr follows YouTube channels, downloads new uploads with yt-dlp, and files them for Jellyfin and Emby. Self-hosted, in Docker. Coming soon.">
+<meta property="og:title" content="Marinarr: Sonarr, but for YouTube">
+<meta property="og:description" content="Follow channels, pull new uploads down with yt-dlp, and watch them in Jellyfin or Emby like any other show. Coming soon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20'%3E%3Cpath d='M2 12 q5.5 -9 11 0 t11 0 t11 0' fill='none' stroke='%234cb6f0' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b11;--ink:#eaf3fa;--body:#c3d3e0;--muted:#9fb3c6;--dim:#7f95aa;--accent:#4cb6f0;--line:#1f4c6b}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.clip{overflow-x:clip} /* the window bleeds off the right edge; clip, not hidden, so nothing can scroll sideways */
+a{color:#7cc8f2}a:hover{color:#b3e0fa}
+.page{max-width:1280px;min-height:100svh;margin:0 auto;padding:40px 80px;display:grid;grid-template-columns:500px 1fr;grid-template-rows:auto 1fr auto;column-gap:60px}
+.brand{grid-column:1/-1;display:flex;align-items:center;gap:12px;font:600 22px/1 'Space Grotesk',sans-serif;letter-spacing:-.01em}
+.pitch{grid-column:1;align-self:center;padding:56px 0 40px}
+.pill{display:inline-block;font-size:13px;line-height:1;color:#9fd6f6;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+h1{margin:20px 0 0;font:600 68px/1.02 'Space Grotesk',sans-serif;letter-spacing:-.035em}
+.lead{margin:20px 0 0;font-size:18px;line-height:28px;color:var(--muted)}
+.points{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:18px}
+.points li{display:flex;gap:14px;align-items:flex-start;color:var(--body)}
+.points svg{flex:none;margin-top:1px}
+.points strong{color:var(--ink);font-weight:600}
+.shot{grid-column:2;grid-row:2;align-self:center;position:relative}
+.win{position:relative;width:920px;aspect-ratio:1200/760;overflow:hidden;border-radius:16px;container-type:inline-size;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.win svg{display:block;width:100%;height:100%}
+.win>img,.win>p,.win>span{position:absolute;margin:0}
+.win>img{object-fit:cover;background:#0f1e2c}
+.win>p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.badge{box-sizing:border-box;height:1.6667cqw;min-width:1.8333cqw;padding:0 .5cqw;border-radius:1cqw;background:var(--accent);color:#06223a;font-size:.9167cqw;font-weight:600;line-height:1.6667cqw;text-align:center}
+.caption{margin:14px 0 0;font-size:13px;color:var(--dim)}
+footer{grid-column:1;display:grid;gap:10px;font-size:14px;line-height:20px;color:var(--dim)}
+footer small{font-size:12px;line-height:18px}
+@media (max-width:1100px){
+  .page{grid-template-columns:1fr;grid-template-rows:auto;padding:24px}
+  .brand{font-size:19px}
+  .pitch{grid-column:1;padding:44px 0 0}
+  h1{font-size:clamp(38px,9vw,60px);line-height:1.05}
+  .lead{font-size:16px;line-height:24px}
+  .shot{grid-column:1;grid-row:auto;margin:32px -24px 0 0;overflow:hidden}
+  .win{width:max(520px,100%);border-radius:14px 0 0 14px}
+  footer{margin-top:40px}
+}
+</style>
+</head>
+<body>
+<div class="clip"><div class="page">
+<header class="brand">
+<svg width="36" height="20" viewBox="0 0 36 20" aria-hidden="true"><path d="M2 12 q5.5 -9 11 0 t11 0 t11 0" fill="none" stroke="#4cb6f0" stroke-width="3.5" stroke-linecap="round"/></svg>
+Marinarr
+</header>
+<main class="pitch">
+<span class="pill">Coming soon</span>
+<h1>Sonarr, but for YouTube.</h1>
+<p class="lead">Follow channels, pull new uploads down with yt-dlp, and watch them in Jellyfin or Emby like any other show. Self-hosted, in Docker.</p>
+<ul class="points">
+<li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#4cb6f0" stroke-width="2"/><path d="M7 11.5 l3 3 l5 -6" fill="none" stroke="#4cb6f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Follow channels.</strong> New uploads arrive on their own.</span></li>
+<li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#4cb6f0" stroke-width="2"/><path d="M7 11.5 l3 3 l5 -6" fill="none" stroke="#4cb6f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Pick what to keep.</strong> Videos, Shorts, playlists, courses, podcasts or live streams, per channel.</span></li>
+<li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="#4cb6f0" stroke-width="2"/><path d="M7 11.5 l3 3 l5 -6" fill="none" stroke="#4cb6f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Ready for your server.</strong> Named, sorted and scanned into Jellyfin or Emby.</span></li>
+</ul>
+</main>
+<figure class="shot" style="margin-left:0;margin-bottom:0">
+<div class="win" id="win" role="img" aria-label="A mock media-server library in a browser window: a featured YouTube channel, a row of followed channels and their latest uploads. The channels change on each visit.">
+<svg viewBox="0 0 1200 760" width="100%" height="100%" aria-hidden="true" font-family="Inter, sans-serif">
+<defs>
+<clipPath id="win"><rect x="0" y="0" width="1200" height="760" rx="16"></rect></clipPath>
+<clipPath id="main"><rect x="200" y="100" width="1000" height="660"></rect></clipPath>
+<clipPath id="ban"><rect x="224" y="120" width="952" height="140" rx="12"></rect></clipPath>
+</defs>
+<g clip-path="url(#win)">
+<rect x="0" y="0" width="1200" height="760" fill="#0b1520"></rect>
+<rect x="0" y="0" width="1200" height="48" fill="#0e1b28"></rect>
+<circle cx="24" cy="24" r="6" fill="#243649"></circle><circle cx="44" cy="24" r="6" fill="#243649"></circle><circle cx="64" cy="24" r="6" fill="#243649"></circle>
+<rect x="92" y="10" width="232" height="38" rx="8" fill="#0b1520"></rect>
+<rect x="106" y="22" width="12" height="12" rx="3" fill="#2f9be0"></rect>
+<text x="128" y="33" font-size="13" fill="#d7e4ef">YouTube · Home Media</text>
+<rect x="352" y="12" width="560" height="26" rx="13" fill="#0b1520"></rect>
+<text x="372" y="29" font-size="12" fill="#7f95aa">media.home.lan/web/#/library/youtube</text>
+<rect x="0" y="48" width="1200" height="52" fill="#0b1520"></rect>
+<line x1="0" y1="100" x2="1200" y2="100" stroke="#172636"></line>
+<path d="M24 78 q6 -8 12 0 t12 0 t12 0" fill="none" stroke="#4cb6f0" stroke-width="3" stroke-linecap="round"></path>
+<text x="72" y="80" font-size="15" font-weight="600" fill="#eaf3fa" font-family="Space Grotesk, sans-serif">Home Media</text>
+<rect x="840" y="60" width="260" height="30" rx="15" fill="#101e2c" stroke="#1d2f42"></rect>
+<circle cx="860" cy="75" r="5" fill="none" stroke="#7f95aa" stroke-width="1.5"></circle><line x1="864" y1="79" x2="868" y2="83" stroke="#7f95aa" stroke-width="1.5"></line>
+<text x="878" y="79" font-size="12" fill="#7f95aa">Search channels and videos</text>
+<circle cx="1148" cy="75" r="15" fill="#1d3a52"></circle>
+<text x="1148" y="80" font-size="12" font-weight="600" fill="#cfe6f6" text-anchor="middle">AP</text>
+
+<rect x="0" y="100" width="200" height="660" fill="#09121b"></rect>
+<text x="24" y="140" font-size="14" fill="#9fb3c6">Home</text>
+<rect x="12" y="160" width="176" height="32" rx="8" fill="#12304a"></rect>
+<rect x="12" y="166" width="3" height="20" rx="1.5" fill="#4cb6f0"></rect>
+<text x="24" y="181" font-size="14" font-weight="600" fill="#eaf3fa">Channels</text>
+<text x="24" y="220" font-size="14" fill="#9fb3c6">Shorts</text>
+<text x="24" y="260" font-size="14" fill="#9fb3c6">Playlists</text>
+<text x="24" y="300" font-size="14" fill="#9fb3c6">Courses</text>
+<text x="24" y="340" font-size="14" fill="#9fb3c6">Podcasts</text>
+<text x="24" y="380" font-size="14" fill="#9fb3c6">Live streams</text>
+<line x1="24" y1="412" x2="176" y2="412" stroke="#172636"></line>
+<text x="24" y="444" font-size="12" font-weight="600" fill="#7f95aa">Downloading · 2</text>
+<rect x="24" y="494" width="152" height="4" rx="2" fill="#172636"></rect><rect x="24" y="494" width="98" height="4" rx="2" fill="#4cb6f0"></rect>
+<rect x="24" y="546" width="152" height="4" rx="2" fill="#172636"></rect><rect x="24" y="546" width="30" height="4" rx="2" fill="#4cb6f0"></rect>
+<g clip-path="url(#main)">
+<rect x="224" y="120" width="952" height="140" rx="12" fill="#0f2a40"></rect><g clip-path="url(#ban)"><path d="M760 260 C820 210 880 236 940 200 S1060 150 1176 175 L1176 260 Z" fill="#164466"></path><path d="M820 260 C880 226 940 248 1000 222 S1100 190 1176 212 L1176 260 Z" fill="#1d5f8c"></path><path d="M880 260 C940 240 1000 254 1060 240 S1130 228 1176 242 L1176 260 Z" fill="#2f86b8"></path></g>
+<circle cx="296" cy="190" r="46" fill="#164466"></circle>
+<text x="364" y="156" font-size="12" font-weight="500" fill="#8fc6e8">Featured channel</text>
+<text x="364" y="212" font-size="13" fill="#9fb3c6">In your library · 2 new this week</text>
+<rect x="364" y="222" width="112" height="28" rx="14" fill="#4cb6f0"></rect><path d="M380 230 l10 6 l-10 6 z" fill="#06223a"></path><text x="396" y="241" font-size="12" font-weight="600" fill="#06223a">Play latest</text>
+<text x="224" y="296" font-size="18" font-weight="600" fill="#eaf3fa" font-family="Space Grotesk, sans-serif">Channels</text><text x="1176" y="296" font-size="12" fill="#7f95aa" text-anchor="end">24 followed</text>
+<rect x="224" y="310" width="132" height="152" rx="10" fill="#0f1e2c" stroke="#1a2c3e"></rect>
+<rect x="376" y="310" width="132" height="152" rx="10" fill="#0f1e2c" stroke="#1a2c3e"></rect>
+<rect x="528" y="310" width="132" height="152" rx="10" fill="#0f1e2c" stroke="#1a2c3e"></rect>
+<rect x="680" y="310" width="132" height="152" rx="10" fill="#0f1e2c" stroke="#1a2c3e"></rect>
+<rect x="832" y="310" width="132" height="152" rx="10" fill="#0f1e2c" stroke="#1a2c3e"></rect>
+<rect x="984" y="310" width="132" height="152" rx="10" fill="#0f1e2c" stroke="#1a2c3e"></rect>
+<rect x="1136" y="310" width="132" height="152" rx="10" fill="#0f1e2c" stroke="#1a2c3e"></rect>
+<text x="224" y="540" font-size="18" font-weight="600" fill="#eaf3fa" font-family="Space Grotesk, sans-serif">Latest uploads</text>
+<rect x="224" y="554" width="200" height="112" rx="8" fill="#0f1e2c"></rect><rect x="224" y="670" width="200" height="3" rx="1.5" fill="#172636"></rect><rect x="224" y="670" width="120" height="3" rx="1.5" fill="#4cb6f0"></rect>
+<rect x="448" y="554" width="200" height="112" rx="8" fill="#0f1e2c"></rect><rect x="448" y="670" width="200" height="3" rx="1.5" fill="#172636"></rect>
+<rect x="672" y="554" width="200" height="112" rx="8" fill="#0f1e2c"></rect><rect x="672" y="670" width="200" height="3" rx="1.5" fill="#172636"></rect><rect x="672" y="670" width="200" height="3" rx="1.5" fill="#4cb6f0"></rect>
+<rect x="896" y="554" width="200" height="112" rx="8" fill="#0f1e2c"></rect><rect x="896" y="670" width="200" height="3" rx="1.5" fill="#172636"></rect><rect x="896" y="670" width="60" height="3" rx="1.5" fill="#4cb6f0"></rect>
+<rect x="1120" y="554" width="200" height="112" rx="8" fill="#0f1e2c"></rect><rect x="1120" y="670" width="200" height="3" rx="1.5" fill="#172636"></rect>
+</g>
+</g>
+<rect x="0.5" y="0.5" width="1199" height="759" rx="16" fill="none" stroke="#1d2f42"></rect>
+</svg>
+</div>
+<figcaption class="caption">A mock library with real channels*</figcaption>
+</figure>
+<footer>
+<span>Open source under GPL-3.0 when it ships · Built by <a href="https://asher.fika.casa">Asher Peruscini</a></span>
+<small>* Channel names, avatars and thumbnails belong to their creators and appear only to show how a library looks. None of these channels endorse Marinarr or are affiliated with it.</small>
+</footer>
+</div></div>
+<script>
+// Fills the library with a random 14 of the channels in channels.json (refreshed weekly by .github/workflows/pages.yml)
+(async () => {
+  const win = document.getElementById('win');
+  let pool;
+  try { pool = await (await fetch('channels.json')).json(); } catch { return; }
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const u = (n) => (n / 12).toFixed(4) + 'cqw';
+  const at = (el, x, y, w, h) => { Object.assign(el.style, { left: u(x), top: u(y), width: u(w) }); if (h) el.style.height = u(h); return el; };
+  const add = (tag, props, x, y, w, h) => win.appendChild(at(Object.assign(document.createElement(tag), props), x, y, w, h));
+  const img = (src, x, y, w, h, radius) => { const el = add('img', { src, alt: '', loading: 'eager', referrerPolicy: 'no-referrer' }, x, y, w, h); el.style.borderRadius = radius; el.onerror = () => { el.style.visibility = 'hidden'; }; };
+  const text = (s, x, y, w, css) => { const el = add('p', { textContent: s }, x, y, w); Object.assign(el.style, css); };
+  const date = (d) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const name = { fontSize: u(13), fontWeight: 500, color: '#d7e4ef' };
+  const small = { fontSize: u(11), color: '#7f95aa' };
+
+  const feat = pool.find((c) => c.t);
+  const rest = pool.filter((c) => c !== feat);
+  const shown = rest.slice(0, 6);
+  img(feat.a, 252, 146, 88, 88, '50%');
+  text(feat.n, 364, 165, 520, { fontFamily: "'Space Grotesk', sans-serif", fontSize: u(26), fontWeight: 600, color: '#eaf3fa' });
+
+  shown.forEach((c, i) => {
+    const x = 224 + i * 152;
+    img(c.a, x + 22, 330, 88, 88, '50%');
+    const badge = c.k === 'Live stream' ? 'LIVE' : ['', '1', '2', '3', '', '5'][Math.floor(Math.random() * 6)];
+    if (badge) { const b = add('span', { textContent: badge, className: 'badge' }, x + 104, 316); b.style.width = 'auto'; }
+    text(c.n, x, 470, 140, name);
+    text(c.k, x, 488, 140, small);
+  });
+
+  const ups = shown.filter((c) => c.t).concat(rest.slice(6).filter((c) => c.t)).slice(0, 5);
+  ups.forEach((c, i) => {
+    const x = 224 + i * 224;
+    img(c.t, x, 554, 200, 112, u(8));
+    text(c.v, x, 678, 200, name);
+    text(c.n + ' · ' + date(c.d), x, 696, 200, small);
+  });
+
+  rest.slice(6).filter((c) => c.t && !ups.includes(c)).slice(0, 2).forEach((c, i) => {
+    text(c.n, 24, 457 + i * 52, 152, { fontSize: u(12), color: '#c3d3e0' });
+    text(c.v, 24, 474 + i * 52, 152, small);
+  });
+})();
+</script>
+</body>
+</html>
