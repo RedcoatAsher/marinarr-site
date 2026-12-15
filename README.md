@@ -2,7 +2,7 @@
 
 The splash page for Marinarr, a self-hosted app that follows YouTube channels, downloads new uploads with yt-dlp and files them for Jellyfin and Emby. The app itself is in development and not in this repo.
 
-**Live page: <https://redcoatasher.github.io/marinarr/>**
+**Live page: <https://redcoatasher.github.io/marinarr-site/>**
 
 ## How the page works
 
